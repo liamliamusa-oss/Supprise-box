@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ဖွင့်ကြည့်လိုက်နော်... 🎁</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            z-index: 5;
+        }
+        .gift-box {
+            font-size: 110px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        h2 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 60px;
+            position: relative;
+        }
+        button {
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            touch-action: none;
+        }
+        #openBtn {
+            background-color: #00c851;
+            color: white;
+            z-index: 6;
+        }
+        #noBtn {
+            background-color: #ff3547;
+            color: white;
+            z-index: 10;
+            transition: all 0.1s ease-out;
+        }
+        .broken-heart-content {
+            display: none;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .sad-text {
+            color: #ff3547;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainBox">
+        <div id="quizSection">
+            <div class="gift-box">🎁</div>
+            <h2>ဖွင့်ကြည့်လိုက်... ✨</h2>
+            <div class="btn-group">
+                <button id="openBtn" onclick="openGift()">ဖွင့်မယ်</button>
+                <button id="noBtn" ontouchstart="runAway(event)" onmouseover="runAway(event)" onclick="runAway(event)">မဖွင့်ဘူး</button>
+            </div>
+        </div>
+
+        <div class="broken-heart-content" id="resultSection">
+            <div style="font-size: 100px;">💔</div>
+            <p class="sad-text">
+                ဟိုက အခြားသူရင်ခွင်မှာ <br> 
+                သာယာနေပြီ... ပြန်မလာတော့ဘူး! <br> 
+                မျှော်မနေနဲ့တော့... 😭
+            </p>
+        </div>
+    </div>
+
+    <audio id="sadMusic" loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        function runAway(e) {
+            e.preventDefault(); 
+            const noBtn = document.getElementById('noBtn');
+            
+            const padding = 30;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function openGift() {
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('resultSection').style.display = 'block';
+            
+            // သီချင်း ဖွင့်တာ
+            const music = document.getElementById('sadMusic');
+            music.play().catch(error => {
+                console.log("Auto-play blocked or audio file missing: ", error);
+            });
+        }
+    </script>
+</body>
+</html>
